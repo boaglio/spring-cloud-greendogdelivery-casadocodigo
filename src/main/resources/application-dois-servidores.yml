@@ -13,9 +13,9 @@ management:
   endpoint:
     health:
       show-details: always
-  trace:
-    http:
-      enabled: true        
+  httpexchanges:
+    recording:
+      enabled: true
         
 server:
   port: 10000
@@ -26,24 +26,26 @@ server:
 spring:
   cloud:
     gateway:
-      routes:
-      - id: servidor_maquina_boa
-        uri: http://localhost:8081
-        predicates:
-        - Weight=servidores, 8
-        - Path=/server
-      - id: maquina_boa
-        uri: http://localhost:8081
-        predicates:
-        - Weight=servidoresDePedidos, 8
-        - Path=/rest/pedido/novo/**
-      - id: servidor_maquina_ruim
-        uri: http://localhost:8082
-        predicates:
-        - Path=/server
-        - Weight=servidores, 2
-      - id: maquina_ruim
-        uri: http://localhost:8082
-        predicates:
-        - Weight=servidoresDePedidos, 2
-        - Path=/rest/pedido/novo/**
+      server:
+        webflux:
+          routes:
+          - id: servidor_maquina_boa
+            uri: http://localhost:8081
+            predicates:
+            - Weight=servidores, 8
+            - Path=/server
+          - id: maquina_boa
+            uri: http://localhost:8081
+            predicates:
+            - Weight=servidoresDePedidos, 8
+            - Path=/rest/pedido/novo/**
+          - id: servidor_maquina_ruim
+            uri: http://localhost:8082
+            predicates:
+            - Path=/server
+            - Weight=servidores, 2
+          - id: maquina_ruim
+            uri: http://localhost:8082
+            predicates:
+            - Weight=servidoresDePedidos, 2
+            - Path=/rest/pedido/novo/**
