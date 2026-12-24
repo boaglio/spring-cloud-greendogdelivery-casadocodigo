@@ -13,9 +13,9 @@ management:
   endpoint:
     health:
       show-details: always
-  trace:
-    http:
-      enabled: true        
+  httpexchanges:
+    recording:
+      enabled: true
         
 server:
   port: 10000
@@ -26,24 +26,26 @@ server:
 spring:
   cloud:
     gateway:
-      routes:
-      - id: servidor1
-        uri: http://localhost:8081
-        predicates:
-        - Weight=servidores, 5
-        - Path=/server
-      - id: servidor1
-        uri: http://localhost:8081
-        predicates:
-        - Weight=servidoresDePedidos, 5
-        - Path=/rest/pedido/novo/**
-      - id: servidor2
-        uri: http://localhost:8082
-        predicates:
-        - Path=/server
-        - Weight=servidores, 5
-      - id: servidor2
-        uri: http://localhost:8082
-        predicates:
-        - Weight=servidoresDePedidos, 5
-        - Path=/rest/pedido/novo/**
+      server:
+        webflux:
+          routes:
+          - id: servidor1
+            uri: http://localhost:8081
+            predicates:
+            - Weight=servidores, 5
+            - Path=/server
+          - id: servidor1
+            uri: http://localhost:8081
+            predicates:
+            - Weight=servidoresDePedidos, 5
+            - Path=/rest/pedido/novo/**
+          - id: servidor2
+            uri: http://localhost:8082
+            predicates:
+            - Path=/server
+            - Weight=servidores, 5
+          - id: servidor2
+            uri: http://localhost:8082
+            predicates:
+            - Weight=servidoresDePedidos, 5
+            - Path=/rest/pedido/novo/**

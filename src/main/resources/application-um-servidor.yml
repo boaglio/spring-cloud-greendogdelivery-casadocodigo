@@ -13,9 +13,9 @@ management:
   endpoint:
     health:
       show-details: always
-  trace:
-    http:
-      enabled: true        
+  httpexchanges:
+    recording:
+      enabled: true
         
 server:
   port: 10000
@@ -24,8 +24,10 @@ server:
 spring:
    cloud:
      gateway:
-       routes:
-       - id: umaMaquina
-         uri: http://localhost:8081
-         predicates:
-         - Path=/rest/pedido/novo/**
+       server:
+         webflux:
+           routes:
+           - id: umaMaquina
+             uri: http://localhost:8081
+             predicates:
+             - Path=/rest/pedido/novo/**
